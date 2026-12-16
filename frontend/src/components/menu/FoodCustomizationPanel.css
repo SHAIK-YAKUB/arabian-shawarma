@@ -1,0 +1,41 @@
+.custom-group {
+  margin-bottom: 1.35rem;
+}
+
+.custom-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  margin-bottom: 0.6rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.option-chip {
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 500;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.option-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.option-chip.selected {
+  background: var(--accent-flame-soft);
+  border-color: var(--accent-flame);
+  color: #fff;
+}

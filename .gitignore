@@ -1,0 +1,22 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+*.jks
+*.p12
+
+# Build & dependency artifacts
+node_modules/
+frontend/dist/
+backend/target/
+*.log
+.idea/
+*.iml

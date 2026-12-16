@@ -1,0 +1,122 @@
+.checkout-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .checkout-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.payment-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.payment-option-card.selected {
+  border-color: var(--accent-flame);
+  background: var(--accent-flame-soft);
+  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.16);
+}
+
+.upi-qr-panel {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: rgba(14, 12, 10, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-highlight);
+}
+
+.upi-qr-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.upi-qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.1rem;
+}
+
+.upi-qr-image-frame {
+  width: 100%;
+  max-width: 270px;
+  padding: 0.5rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid rgba(224, 173, 79, 0.65);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.upi-qr-image-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.upi-steps-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.upi-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.upi-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.field-error-text {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
