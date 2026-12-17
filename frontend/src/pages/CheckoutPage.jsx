@@ -12,11 +12,17 @@ import {
   Smartphone,
   Navigation,
   LocateFixed,
+  Loader2,
+  CheckCircle2,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { RESTAURANT_INFO } from '../config/restaurantInfo';
 import { guestOrderService } from '../services/guestOrderService';
 import { UTR_MAX_LENGTH, UTR_MIN_LENGTH, validateUtr } from '../utils/paymentValidation';
+import {
+  buildLocationDisplayValue,
+  requestBrowserLocation,
+} from '../utils/geolocationHelper';
 import './CheckoutPage.css';
 
 const formatItemCustomization = (customization) => {
@@ -40,7 +46,8 @@ export default function CheckoutPage() {
     upiTxnRef: '',
   });
   const [coordinates, setCoordinates] = useState(null);
-  const [locationStatus, setLocationStatus] = useState('');
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationFeedback, setLocationFeedback] = useState(null);
   const [formError, setFormError] = useState('');
   const [utrError, setUtrError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,31 +69,41 @@ export default function CheckoutPage() {
     setFormError('');
   };
 
-  const handleDetectLocation = () => {
-    if (!navigator.geolocation) {
-      setLocationStatus('Browser location is unavailable. Please enter your area/locality manually.');
-      return;
-    }
+  const handleDetectLocation = async () => {
+    if (isLocating) return;
 
-    setLocationStatus('Detecting your current location...');
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = Number(position.coords.latitude.toFixed(6));
-        const lng = Number(position.coords.longitude.toFixed(6));
-        setCoordinates({ lat, lng });
-        setFormState((prev) => ({
-          ...prev,
-          deliveryLocation: prev.deliveryLocation.trim()
-            ? prev.deliveryLocation
-            : `GPS Pin (${lat}, ${lng})`,
-        }));
-        setLocationStatus(`Location captured (${lat}, ${lng}). You may also add your area name.`);
-      },
-      () => {
-        setLocationStatus('Could not access GPS location. Please type your delivery area/locality.');
-      },
-      { enableHighAccuracy: true, timeout: 8000 }
-    );
+    setIsLocating(true);
+    setLocationFeedback({
+      type: 'loading',
+      message: 'Requesting location permission and detecting GPS coordinates...',
+      hint: '',
+    });
+
+    try {
+      const result = await requestBrowserLocation();
+      setCoordinates({ lat: result.lat, lng: result.lng });
+      setFormState((prev) => ({
+        ...prev,
+        deliveryLocation: buildLocationDisplayValue(
+          prev.deliveryLocation,
+          result.lat,
+          result.lng
+        ),
+      }));
+      setLocationFeedback({
+        type: 'success',
+        message: `GPS location captured (${result.lat}, ${result.lng}).`,
+        hint: 'You can keep these coordinates or add your area/building name alongside them.',
+      });
+    } catch (geoError) {
+      setLocationFeedback({
+        type: geoError.type || 'error',
+        message: geoError.message || 'Could not detect your current location.',
+        hint: geoError.hint || 'Please enter your delivery area/locality manually.',
+      });
+    } finally {
+      setIsLocating(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -249,12 +266,22 @@ export default function CheckoutPage() {
                   </label>
                   <button
                     type="button"
-                    className="btn btn-secondary"
-                    style={{ padding: '0.38rem 0.78rem', fontSize: '0.78rem' }}
+                    className="btn btn-secondary location-detect-btn"
                     onClick={handleDetectLocation}
+                    disabled={isLocating}
+                    aria-busy={isLocating}
                   >
-                    <LocateFixed size={14} />
-                    <span>Use Current Location</span>
+                    {isLocating ? (
+                      <>
+                        <Loader2 size={14} className="location-spin" />
+                        <span>Detecting Location...</span>
+                      </>
+                    ) : (
+                      <>
+                        <LocateFixed size={14} />
+                        <span>Use Current Location</span>
+                      </>
+                    )}
                   </button>
                 </div>
                 <input
@@ -262,14 +289,27 @@ export default function CheckoutPage() {
                   type="text"
                   required
                   className="input-field"
-                  placeholder="Area, neighborhood, or GPS coordinates"
+                  placeholder="Area, neighborhood, or tap Use Current Location"
                   value={formState.deliveryLocation}
                   onChange={handleChange('deliveryLocation')}
                 />
-                {locationStatus && (
-                  <p style={{ fontSize: '0.78rem', color: 'var(--accent-gold)', marginTop: '0.4rem' }}>
-                    {locationStatus}
-                  </p>
+                {locationFeedback && (
+                  <div
+                    className={`location-feedback ${locationFeedback.type}`}
+                    role={locationFeedback.type === 'error' ? 'alert' : 'status'}
+                  >
+                    {locationFeedback.type === 'success' ? (
+                      <CheckCircle2 size={15} />
+                    ) : locationFeedback.type === 'loading' ? (
+                      <Loader2 size={15} className="location-spin" />
+                    ) : (
+                      <AlertCircle size={15} />
+                    )}
+                    <div>
+                      <strong>{locationFeedback.message}</strong>
+                      {locationFeedback.hint && <p>{locationFeedback.hint}</p>}
+                    </div>
+                  </div>
                 )}
               </div>
 
