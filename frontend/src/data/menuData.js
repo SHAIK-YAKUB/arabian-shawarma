@@ -5,13 +5,13 @@
  */
 
 export const MENU_CATEGORIES = [
-  { id: 'all', label: 'All Items', description: 'Complete 16-item confirmed poster menu' },
-  { id: 'shawarma', label: 'SHAWARMA', description: 'Carved fresh off the vertical rotisserie' },
-  { id: 'chicken-grill', label: 'CHICKEN GRILL', description: 'Smoky charcoal-grilled whole & half chicken' },
-  { id: 'bread', label: 'BREAD', description: 'Paper-thin hand-stretched rumali roti' },
-  { id: 'fries', label: 'FRIES', description: 'Crisp golden, peri peri & cheese-loaded fries' },
-  { id: 'chicken', label: 'CHICKEN', description: 'Stick kabab, lollipops, and roasted joints' },
-  { id: 'special', label: 'SPECIAL', description: 'Signature slow-cooked Arabian specialty' },
+  { id: 'all', label: 'All Items', description: 'Complete 16-item confirmed poster menu', image: '/images/hero-shawarma.jpg' },
+  { id: 'shawarma', label: 'SHAWARMA', description: 'Carved fresh off the vertical rotisserie', image: '/images/special-shawarma.jpg' },
+  { id: 'chicken-grill', label: 'CHICKEN GRILL', description: 'Smoky charcoal-grilled whole & half chicken', image: '/images/arabian-grill.jpg' },
+  { id: 'bread', label: 'BREAD', description: 'Paper-thin hand-stretched rumali roti', image: '/images/rumali-roti.jpg' },
+  { id: 'fries', label: 'FRIES', description: 'Crisp golden, peri peri & cheese-loaded fries', image: '/images/peri-peri-fries.jpg' },
+  { id: 'chicken', label: 'CHICKEN', description: 'Stick kabab, lollipops, and roasted joints', image: '/images/chicken-kabab.jpg' },
+  { id: 'special', label: 'SPECIAL', description: 'Signature slow-cooked Arabian specialty', image: '/images/mutton-haleem.jpg' },
 ];
 
 export const CUSTOMIZATION_OPTIONS = {
@@ -153,7 +153,7 @@ export const MENU_ITEMS = [
     price: 80,
     category: 'fries',
     categoryLabel: 'FRIES',
-    image: null,
+    image: '/images/french-fries.jpg',
     shortDescription:
       'Classic golden-fried crisp potato fries lightly seasoned with sea salt.',
     fullDescription:
@@ -168,7 +168,7 @@ export const MENU_ITEMS = [
     price: 100,
     category: 'fries',
     categoryLabel: 'FRIES',
-    image: null,
+    image: '/images/peri-peri-fries.jpg',
     shortDescription:
       'Crisp golden fries tossed in zesty, aromatic peri peri chili spice blend.',
     fullDescription:
@@ -262,7 +262,7 @@ export const MENU_ITEMS = [
     price: 250,
     category: 'special',
     categoryLabel: 'SPECIAL',
-    image: null,
+    image: '/images/mutton-haleem.jpg',
     shortDescription:
       'Slow-cooked rich Mutton Haleem finished with aromatic spices, ghee, and crisp garnish.',
     fullDescription:

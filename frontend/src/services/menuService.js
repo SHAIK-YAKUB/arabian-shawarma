@@ -10,7 +10,7 @@ const mapBackendMenuItem = (item) => {
     price: Number(item.price),
     category: item.category,
     categoryLabel: item.categoryLabel,
-    image: item.imagePath || null,
+    image: item.imagePath || localMeta?.image || null,
     shortDescription: item.description || localMeta?.shortDescription || '',
     fullDescription: item.description || localMeta?.fullDescription || '',
     featured: localMeta?.featured ?? false,

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, Utensils } from 'lucide-react';
 import { formatInr } from '../../utils/adminAnalytics';
+import { getMenuItemById } from '../../data/menuData';
 import DishVisual from '../menu/DishVisual';
 import AdminEmptyState from './AdminEmptyState';
 
@@ -111,7 +112,11 @@ export default function AdminMenuView({
                     }}
                   >
                     <DishVisual
-                      item={{ name: item.itemName, image: item.imagePath, category: item.category }}
+                      item={{
+                        name: item.itemName,
+                        image: item.imagePath || getMenuItemById(item.slug)?.image || null,
+                        category: item.category,
+                      }}
                       compact
                       style={{ width: '58px', height: '58px', objectFit: 'cover' }}
                     />

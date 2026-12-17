@@ -111,30 +111,39 @@ export default function HomePage() {
               to={`/menu?category=${category.id}`}
               className="surface-card category-card"
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="badge badge-gold">{countByCategory(category.id)} Confirmed Dishes</span>
-                <UtensilsCrossed size={18} color="var(--accent-gold)" />
-              </div>
-              <div>
-                <h3 className="display-heading" style={{ fontSize: '1.65rem', marginBottom: '0.3rem' }}>
-                  {category.label}
-                </h3>
+              {category.image && (
+                <div className="category-card-media">
+                  <img src={category.image} alt={category.label} loading="lazy" />
+                  <div className="category-card-media-overlay" />
+                  <span className="badge badge-gold category-card-badge">
+                    {countByCategory(category.id)} Confirmed Dishes
+                  </span>
+                </div>
+              )}
+              <div className="category-card-body">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h3 className="display-heading" style={{ fontSize: '1.65rem' }}>
+                    {category.label}
+                  </h3>
+                  <UtensilsCrossed size={18} color="var(--accent-gold)" />
+                </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                   {category.description}
                 </p>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    color: 'var(--accent-flame)',
+                    marginTop: '0.25rem',
+                  }}
+                >
+                  Browse {category.label} <ArrowRight size={15} />
+                </span>
               </div>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  color: 'var(--accent-flame)',
-                }}
-              >
-                Browse {category.label} <ArrowRight size={15} />
-              </span>
             </Link>
           ))}
         </div>
